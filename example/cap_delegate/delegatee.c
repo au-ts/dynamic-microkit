@@ -9,7 +9,7 @@
 
 // Delegation CNode in the delegatee CSpace.
 #define CPTR_DGT_CND \
-    (microkit_cspace_root_slot_to_cptr(48))
+    (microkit_cspace_root_slot_to_cptr(32))
 
 #define CHILD_DELEGATOR ((microkit_child)0)
 
@@ -70,7 +70,7 @@ seL4_MessageInfo_t protected(microkit_channel ch, microkit_msginfo msginfo)
         // slot 15 must be (reserved) free...
 #ifdef ANALYSIS_FOR_ARGS
         err = seL4_CNode_Copy(
-// CPTR_DGT_CNG = 48 << (64 - 6) | 0
+// CPTR_DGT_CNG = 32 << (64 - 6) | 0
 // DELEGATION_SLOT_ROOT_CNODE = 2
 //
 // DGT_CPTR__DGTR_ROOT_CND(CPTR_DGT_CND)
@@ -82,11 +82,11 @@ seL4_MessageInfo_t protected(microkit_channel ch, microkit_msginfo msginfo)
 //   + with guard_size = 0
 // => during a CNode capability lookup process
 //    the root cap will consume the first 6 bits of the CPtr
-//    given that the CPtr is (48 << (64 - 6) | 2)
-//    the higher 6 bits is then 110000b = 48
-//    now we will get slot 48 of the root CNode of current PD
+//    given that the CPtr is (32 << (64 - 6) | 2)
+//    the higher 6 bits is then 100000b = 32
+//    now we will get slot 32 of the root CNode of current PD
 //    which points to the cap of the delegation CNode of the first delegator
-//      (valid range: 48 ~ 63, for delegators 0 ~ 15)
+//      (valid range: 32 ~ 63, for delegators 0 ~ 31)
 //    with guard_size = (64-6) - 9 (set by microkit tool)
 //      = milestone => reached 'delegation CNode' of the first delegator
 //    if we continue and use the remaining (64-6) bits to minus guard_size
