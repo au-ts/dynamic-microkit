@@ -465,6 +465,7 @@ SUPPORTED_BOARDS = (
         kernel_options={
             "KernelSupportPCID": False,
             "KernelVTX": False,
+            "KernelRootCNodeSizeBits": "21",
         },
     ),
     BoardInfo(
