@@ -1583,6 +1583,27 @@ pub fn build_capdl_spec(
         spec_container.spec.domain_idx_shift = system.domains.schedule_index_shift.map(Word);
     }
 
+    let root_vspaces = spec_container
+        .spec
+        .objects
+        .iter()
+        .filter(|obj| matches!(&obj.object, Object::PageTable(table) if table.is_root))
+        .count();
+
+    let asid_pool_bytes = 1usize << kernel_config.object_sizes.asid_pool;
+    let asid_pool_entries = asid_pool_bytes / (kernel_config.word_size as usize / 8);
+    let pool_count = (root_vspaces + 2).div_ceil(asid_pool_entries);
+
+    for high in 1..pool_count {
+        let pool_id = spec_container.add_root_object(NamedObject {
+            name: Some(format!("asid_pool_{high}")),
+            object: Object::AsidPool(object::AsidPool {
+                high: Word(high as u64),
+            }),
+        });
+        spec_container.spec.asid_slots.push(pool_id);
+    }
+
     // *********************************
     // Step 9. Sort the root objects
     // *********************************
@@ -1664,6 +1685,9 @@ pub fn build_capdl_spec(
     }
     for irq in spec_container.spec.irqs.iter_mut() {
         irq.handler = obj_old_id_to_new_id[&irq.handler];
+    }
+    for pool in spec_container.spec.asid_slots.iter_mut() {
+        *pool = obj_old_id_to_new_id[pool];
     }
 
     // Only for aesthetic purposes:
