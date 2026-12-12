@@ -1597,7 +1597,7 @@ mod system {
         check_error(
             &DEFAULT_AARCH64_KERNEL_CONFIG,
             "sys_too_many_pds.system",
-            "Error: too many protection domains (64) defined. Maximum is 63.",
+            "Error: too many protection domains (8193) defined. Maximum is 8192.",
         )
     }
 

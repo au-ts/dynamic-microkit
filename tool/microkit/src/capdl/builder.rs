@@ -70,9 +70,13 @@ const MON_STACK_SIZE: u64 = 0x1000;
 const MON_FAULT_EP_CAP_IDX: u64 = 1;
 const MON_REPLY_CAP_IDX: u64 = 2;
 const MON_BASE_PD_TCB_CAP: u64 = 10;
-const MON_BASE_VM_TCB_CAP: u64 = MON_BASE_PD_TCB_CAP + 64;
+const MON_PD_CAP_SPAN: u64 = crate::MAX_PDS as u64;
+const MON_BASE_VM_TCB_CAP: u64 = MON_BASE_PD_TCB_CAP + MON_PD_CAP_SPAN;
 const MON_BASE_SCHED_CONTEXT_CAP: u64 = MON_BASE_VM_TCB_CAP + 64;
-const MON_BASE_NOTIFICATION_CAP: u64 = MON_BASE_SCHED_CONTEXT_CAP + 64;
+const MON_BASE_NOTIFICATION_CAP: u64 = MON_BASE_SCHED_CONTEXT_CAP + MON_PD_CAP_SPAN;
+// 8,192 TCB, SC and notification caps plus the VM TCB range fit in 32,768 slots.
+const MON_CAP_BITS: u8 = 15;
+const _: () = assert!(MON_BASE_NOTIFICATION_CAP + MON_PD_CAP_SPAN <= (1 << MON_CAP_BITS));
 
 // Where caps must be in a PD's CSpace
 const PD_INPUT_CAP_IDX: u64 = 1;
@@ -487,7 +491,7 @@ pub fn build_capdl_spec(
     let mon_cnode_obj_id = capdl_util_make_cnode_obj(
         &mut spec_container,
         MONITOR_PD_NAME,
-        PD_CAP_BITS,
+        MON_CAP_BITS,
         [
             capdl_util_make_cte(MON_FAULT_EP_CAP_IDX as u32, mon_fault_ep_cap),
             capdl_util_make_cte(MON_REPLY_CAP_IDX as u32, mon_reply_cap),
@@ -495,7 +499,7 @@ pub fn build_capdl_spec(
         .to_vec(),
         false,
     );
-    let mon_guard_size = kernel_config.cap_address_bits - PD_CAP_BITS as u64;
+    let mon_guard_size = kernel_config.cap_address_bits - MON_CAP_BITS as u64;
     let mon_cnode_cap = capdl_util_make_cnode_cap(mon_cnode_obj_id, 0, mon_guard_size as u8);
 
     // Create monitor stack frame

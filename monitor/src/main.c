@@ -19,15 +19,15 @@
 #include "util.h"
 
 #define MAX_VMS 64
-#define MAX_PDS 64
+#define MAX_PDS 8192
 #define MAX_NAME_LEN 64
 
 #define FAULT_EP_CAP 1
 #define REPLY_CAP 2
 #define BASE_PD_TCB_CAP 10
-#define BASE_VM_TCB_CAP 74
-#define BASE_SCHED_CONTEXT_CAP 138
-#define BASE_NOTIFICATION_CAP 202
+#define BASE_VM_TCB_CAP (BASE_PD_TCB_CAP + MAX_PDS)
+#define BASE_SCHED_CONTEXT_CAP (BASE_VM_TCB_CAP + MAX_VMS)
+#define BASE_NOTIFICATION_CAP (BASE_SCHED_CONTEXT_CAP + MAX_PDS)
 
 #define BIT(n) (1ULL << (n))
 #define MASK(n) (BIT(n) - 1ULL)

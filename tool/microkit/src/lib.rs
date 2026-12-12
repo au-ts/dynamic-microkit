@@ -29,7 +29,7 @@ pub mod viper;
 
 // Note that these values are used in the monitor so should also be changed there
 // if any of these were to change.
-pub const MAX_PDS: usize = 63;
+pub const MAX_PDS: usize = 8192;
 pub const MAX_VMS: usize = 63;
 // It should be noted that if you were to change the value of
 // the maximum PD/VM name length, you would also have to change
