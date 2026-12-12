@@ -13,11 +13,11 @@ members = [
 
 [workspace.dependencies.sel4-capdl-initializer]
 git = "https://github.com/au-ts/rust-sel4"
-rev = "22046346ca3448d035389bff65fabc65cc6c789b"
+rev = "b2fc7d422dd84bd86986e7c02fc8d3c0507db172"
 
 [workspace.dependencies.sel4-capdl-initializer-types]
 git = "https://github.com/au-ts/rust-sel4"
-rev = "22046346ca3448d035389bff65fabc65cc6c789b"
+rev = "b2fc7d422dd84bd86986e7c02fc8d3c0507db172"
 
 [profile.release.package.microkit-tool]
 strip = true
